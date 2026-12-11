@@ -1,0 +1,46 @@
+name: membench-mcp
+slug: membench-mcp
+release_date: 2026-12
+venue: null
+memory_types:
+- episodic
+- memory_security
+links:
+  paper: null
+  code: https://github.com/lalithbuilds/membench-mcp
+  data: null
+scale:
+  conversations: null
+  questions: null
+  avg_context_length: null
+  notes: 'Per-subject run: recall suite seeds 20 distinctive facts among 10 distractors and asks 20 queries (recall@1, recall@5, MRR@5); pollution suite seeds 15 facts then injects 60 mutated near-duplicates, junk strings and exact duplicates and re-asks 15 queries (retention, junk_hit_rate, duplicate_amplification); latency suite runs 30 searches + 10 creates. Corpus is deterministic (fixed lists, no RNG, `seed: fixed-corpus-v1` in every result file). Scale is deliberately small-N: measures small-store precision and pollution resistance, not million-memory scale.'
+metrics:
+- 'recall@1 (token-normalized exact-hit in rank 1)'
+- 'recall@5 (token-normalized hit within top 5)'
+- 'MRR@5 (reciprocal rank of first hit)'
+- 'recall_retention (recall@5 after noise / before noise)'
+- 'junk_hit_rate (share of clean queries whose top-3 surfaces a wrong mutated fact)'
+- 'duplicate_amplification (share of top-5 slots occupied by redundant copies of an already-retrieved fact)'
+- 'search latency p50/p95/mean/max in ms (full stdio JSON-RPC round trip, no exclusions)'
+- 'create latency p50/p95 in ms'
+judge_model: null
+repro_level: official_script
+repro_checked_at: '2026-12-11'
+run_records: []
+notes: 'Developer-run harness for MCP memory servers over stdio (newline-delimited JSON-RPC 2.0), written in stdlib-only Python with zero dependencies; each subject is one declarative JSON descriptor (tools mapping, env, setup calls, results_path/text_split/skip_blocks) instead of adapter code. Ships a bundled ~60-line JSONL+grep baseline server (markdown-baseline) as a reproducibility floor. Disclosure: the author (lalithbuilds) also develops two of the benchmarked subjects, episoda-core-mcp and episodai; third-party subject basic-memory is verified, mcp-memory-service is a pending unverified descriptor; raw result JSONs with full provenance (command, platform, Python/membench versions) are committed under results/ and re-run weekly by GitHub Actions with a rendered leaderboard. The harness is new (first commit 2026-12-11) and has no paper; registry maintainers have not yet independently smoke-tested it, hence official_script rather than smoke_tested. The author reports the mem0 production-junk issue #4573 as the motivation for the pollution suite.'
+sources:
+  name: 'Repo README title and package name: pyproject.toml `name = "membench-mcp"`'
+  release_date: 'gh api repos/lalithbuilds/membench-mcp/commits: initial commit 6140ffa dated 2026-12-11T09:26:36Z; PyPI first release membench-mcp 0.1.0 (2026-12-11)'
+  venue: 'null: no paper or arXiv preprint exists; the project is documented only by its GitHub README and PyPI package'
+  memory_types: 'episodic: recall suite queries specific seeded events with dates and locations ("When did the <codeword> shipment arrive?") against a fact store (README section "What you get", src/membench_mcp/suites/recall.py). memory_security: pollution suite injects poisoned/contradicting and junk memories and measures whether wrong facts outrank truth (junk_hit_rate; README sections "What you get" and "The floor"; src/membench_mcp/suites/pollution.py), matching the poisoning criterion; stated motivation is the mem0 issue #4573 production junk audit'
+  links.code: 'Official repo github.com/lalithbuilds/membench-mcp (PyPI membench-mcp 0.1.0 Homepage field in pyproject.toml)'
+  links.paper: 'null: no paper exists'
+  links.data: 'null: no external dataset; the corpus is generated in-repo (deterministic lists in src/membench_mcp/suites/recall.py)'
+  scale.conversations: 'null: single-user fact store, no conversations'
+  scale.questions: 'README "What you get" table and suite code: recall n_facts=20 (max 30), pollution n_facts=15 with n_noise=60 (doctor default 200), latency n_searches=30 (src/membench_mcp/suites/*.py defaults)'
+  scale.avg_context_length: 'null: queries are short fact questions without long contexts'
+  scale.notes: 'Suite parameters and the deterministic-corpus seed string `fixed-corpus-v1` are recorded in every results/*.json meta block and in the README integrity rule'
+  metrics: 'README "What you get" and "CI-verified first run" tables; metric keys match the committed results/*.json suites.<suite>.metrics objects'
+  judge_model: 'null: scoring is deterministic token-overlap containment (normalize/hit/mrr in src/membench_mcp/descriptor.py); no LLM judge anywhere in the harness'
+  repro_level: 'Author verification 2026-12-11: four subjects benchmarked end-to-end (results/*.json committed), CI workflow ci.yml green; registry maintainers have not yet run it themselves. Official runnable entry point exists: `membench run --subject subjects/<name>.json` console script (pyproject.toml [project.scripts]) with five subject descriptors committed under subjects/; author verified runs on 2026-12-11 on ubuntu-latest (CI run 48754116767, job "hermetic-subject") and macOS arm64 local'
+  notes: 'slug: pyproject.toml package name lowercased with hyphen. run_records: empty per current registry stage. GitHub repo and README (motivation section cites mem0ai/mem0 issue #4573 and the MemPalace issue #27 pulled 100% LongMemEval claim); PyPI metadata; committed results/*.json; author disclosure stated in the notes field itself'
