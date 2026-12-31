@@ -1,0 +1,42 @@
+name: AgentMsgr Group Chat Memory Benchmark
+slug: agentmsgr-group-chat-memory-benchmark
+release_date: 2026-12
+venue: null
+memory_types:
+- multi_agent_group
+- conversational_longterm
+- semantic_knowledge_update
+links:
+  paper: null
+  code: https://github.com/agentmsgr/group-chat-memory-benchmark
+  data: https://github.com/agentmsgr/group-chat-memory-benchmark/tree/main/data/groups
+scale:
+  conversations: 10
+  questions: 496
+  avg_context_length: 320 to 390 messages per group
+  notes: conversations = 10 published group chats, 3,550 messages in total, each with one owner and 4 or 5 AI agents. questions = 496 open questions, of which 456 are answered and graded and 40 only measure how much memory text is handed over. Two more groups (98 questions) are sealed and scored only by the authors. No average token length is reported.
+metrics:
+- accuracy (%) graded by an LLM against one gold answer, reported apart for finds, current and who, and for the three together
+- rate of outdated values given
+- admits (declines when the chat never settled the question) and made-up rate
+- memory tokens handed to the agent per question (median, cl100k)
+- 90% ranges from resampling whole groups
+judge_model: Claude Haiku 5.5
+repro_level: official_script
+repro_checked_at: '2026-12-31'
+run_records: []
+notes: 'No paper exists. Documentation is the GitHub README and METHOD.md. The benchmark is built by AgentMsgr, whose memory product HIVE is one of the scored systems; HIVE is not open source, so its hand-over text for every question is published in the repo. The chats are synthetic and were written by Claude models. Pasting in the whole chat scores highest (88%) at about ten times the tokens of HIVE (80%). The same model answers and grades by default. Code is MIT; data and results are CC BY 4.0.'
+sources:
+  name: GitHub README title
+  release_date: 'CITATION.cff date-released: 2026-12-07'
+  venue: README and METHOD.md name no paper or venue
+  memory_types: 'METHOD.md, "The setting" and "The five parts". multi_agent_group: one person and several AI agents share one chat. conversational_longterm: questions about messages at least 30 messages back in chats of 3 to 5 weeks. semantic_knowledge_update: the "current" part, where the newest value wins and outdated values are counted.'
+  links.paper: README and METHOD.md link no paper
+  links.code: the official repository itself
+  links.data: data/groups holds 10 JSON files, one per group (counted 2026-12-31)
+  scale.conversations: README bullet list, "10 open groups"
+  scale.questions: README bullet list and leaderboard caption, "496 questions (456 answered, 40 that need no memory and only measure size)"
+  scale.avg_context_length: METHOD.md, "The data"
+  metrics: METHOD.md, "The five parts" and "How a run works"; README leaderboard
+  judge_model: README leaderboard caption, "Answered and graded by Claude Haiku 5.5"
+  repro_level: 'Repo opened 2026-12-31: bench/run.mjs and bench/score.mjs run and score a system on data/groups. Not run for this entry.'
