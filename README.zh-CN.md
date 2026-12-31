@@ -13,17 +13,18 @@
 - 现有汇总列表及其核实状态：[docs/related-lists.md](docs/related-lists.md)
 - 评估过但未收录的候选及理由：[docs/excluded.md](docs/excluded.md)
 
-当前共 **207** 条。可复现等级分布：`unverified` 0 · `paper_only` 37 · `data_public` 31 · `official_script` 139 · `smoke_tested` 0 · `full_run` 0
+当前共 **208** 条。可复现等级分布：`unverified` 0 · `paper_only` 37 · `data_public` 31 · `official_script` 140 · `smoke_tested` 0 · `full_run` 0
 
 ## 按记忆类型
 
 一个 benchmark 可属于多个类型。点开查看该类型下的条目，按发布时间从新到旧排列。
 
 <details>
-<summary><code>conversational_longterm</code>（81）</summary>
+<summary><code>conversational_longterm</code>（82）</summary>
 
 | 名称 | 日期 | 链接 | 规模 | 可复现等级 |
 | --- | --- | --- | --- | --- |
+| [AgentMsgr Group Chat Memory Benchmark](benchmarks/agentmsgr-group-chat-memory-benchmark.yaml) | 2026‑12 | [code](https://github.com/agentmsgr/group-chat-memory-benchmark)&nbsp;·&nbsp;[data](https://github.com/agentmsgr/group-chat-memory-benchmark/tree/main/data/groups) | 10&nbsp;conv.<br>496&nbsp;Q | `official_script` |
 | [DyadMem](benchmarks/dyadmem.yaml) | 2026‑10 | [paper](https://arxiv.org/abs/2610.03020) | 3,065&nbsp;conv.<br>61,210&nbsp;Q | `paper_only` |
 | [RealCompanion](benchmarks/realcompanion.yaml) | 2026‑10 | [paper](https://arxiv.org/abs/2610.01780)&nbsp;·&nbsp;[code](https://anonymous.4open.science/r/realcompanion-54CC/)&nbsp;·&nbsp;[data](https://huggingface.co/datasets/Quislab/RealCompanion) | 10&nbsp;conv.<br>3,235&nbsp;Q | `paper_only` |
 | [CUE-Mem](benchmarks/cue-mem.yaml) | 2026‑09 | [paper](https://arxiv.org/abs/2609.32574)&nbsp;·&nbsp;[code](https://github.com/yulinlp/CUE-MEM)&nbsp;·&nbsp;[data](https://huggingface.co/datasets/Kkryptonite/CUE-Mem) | 648&nbsp;conv.<br>2,674&nbsp;Q | `official_script` |
@@ -246,10 +247,11 @@
 
 </details>
 <details>
-<summary><code>semantic_knowledge_update</code>（74）</summary>
+<summary><code>semantic_knowledge_update</code>（75）</summary>
 
 | 名称 | 日期 | 链接 | 规模 | 可复现等级 |
 | --- | --- | --- | --- | --- |
+| [AgentMsgr Group Chat Memory Benchmark](benchmarks/agentmsgr-group-chat-memory-benchmark.yaml) | 2026‑12 | [code](https://github.com/agentmsgr/group-chat-memory-benchmark)&nbsp;·&nbsp;[data](https://github.com/agentmsgr/group-chat-memory-benchmark/tree/main/data/groups) | 10&nbsp;conv.<br>496&nbsp;Q | `official_script` |
 | [DyadMem](benchmarks/dyadmem.yaml) | 2026‑10 | [paper](https://arxiv.org/abs/2610.03020) | 3,065&nbsp;conv.<br>61,210&nbsp;Q | `paper_only` |
 | [Knowing the Store](benchmarks/knowing-the-store.yaml) | 2026‑10 | [paper](https://arxiv.org/abs/2610.04794)&nbsp;·&nbsp;[code](https://github.com/ansh348/knowing-the-store)&nbsp;·&nbsp;[data](https://github.com/ansh348/knowing-the-store/tree/main/artifact/supplementary/data) | 444&nbsp;Q | `official_script` |
 | [ServeLearnBench](benchmarks/servelearnbench.yaml) | 2026‑10 | [paper](https://arxiv.org/abs/2610.07792)&nbsp;·&nbsp;[code](https://github.com/Infini-AI-Lab/ServeLearnBench) | 3,210&nbsp;Q | `official_script` |
@@ -445,10 +447,11 @@
 
 </details>
 <details>
-<summary><code>multi_agent_group</code>（8）</summary>
+<summary><code>multi_agent_group</code>（9）</summary>
 
 | 名称 | 日期 | 链接 | 规模 | 可复现等级 |
 | --- | --- | --- | --- | --- |
+| [AgentMsgr Group Chat Memory Benchmark](benchmarks/agentmsgr-group-chat-memory-benchmark.yaml) | 2026‑12 | [code](https://github.com/agentmsgr/group-chat-memory-benchmark)&nbsp;·&nbsp;[data](https://github.com/agentmsgr/group-chat-memory-benchmark/tree/main/data/groups) | 10&nbsp;conv.<br>496&nbsp;Q | `official_script` |
 | [CoMemBench](benchmarks/comembench.yaml) | 2026‑09 | [paper](https://arxiv.org/abs/2609.32192) | 800&nbsp;Q | `paper_only` |
 | [Correlated Promotion Benchmark (CPB)](benchmarks/cpb.yaml) | 2026‑09 | [paper](https://arxiv.org/abs/2609.30813)&nbsp;·&nbsp;[code](https://github.com/lxy1134/iclr_2027)&nbsp;·&nbsp;[data](https://github.com/lxy1134/iclr_2027/tree/main/data) | 100&nbsp;conv. | `official_script` |
 | [GateMem](benchmarks/gatemem.yaml) | 2026‑06 | [paper](https://arxiv.org/abs/2606.18829)&nbsp;·&nbsp;[code](https://github.com/rzhub/GateMem)&nbsp;·&nbsp;[data](https://huggingface.co/datasets/Ray368/GateMem) | 91&nbsp;conv.<br>2,218&nbsp;Q | `official_script` |
@@ -543,10 +546,11 @@
 
 按年份分组，从新到旧排列。点名称查看完整字段与出处。
 
-### 2026（143）
+### 2026（144）
 
 | 名称 | 月份 | 类型 | 链接 | 规模 | 可复现等级 |
 | --- | --- | --- | --- | --- | --- |
+| [AgentMsgr Group Chat Memory Benchmark](benchmarks/agentmsgr-group-chat-memory-benchmark.yaml) | 12 | `multi_agent_group`, `conversational_longterm`, `semantic_knowledge_update` | [code](https://github.com/agentmsgr/group-chat-memory-benchmark)&nbsp;·&nbsp;[data](https://github.com/agentmsgr/group-chat-memory-benchmark/tree/main/data/groups) | 10&nbsp;conv.<br>496&nbsp;Q | `official_script` |
 | [CMSC-E](benchmarks/cmsc-e.yaml) | 10 | `personalization` | [paper](https://arxiv.org/abs/2610.05124)&nbsp;·&nbsp;[code](https://github.com/aishwaryalonarkar/cross-model-memory-canonicalization)&nbsp;·&nbsp;[data](https://github.com/aishwaryalonarkar/cross-model-memory-canonicalization/tree/main/data) | — | `official_script` |
 | [DyadMem](benchmarks/dyadmem.yaml) | 10 | `conversational_longterm`, `personalization`, `episodic`, `semantic_knowledge_update` | [paper](https://arxiv.org/abs/2610.03020) | 3,065&nbsp;conv.<br>61,210&nbsp;Q | `paper_only` |
 | [Knowing the Store](benchmarks/knowing-the-store.yaml) | 10 | `semantic_knowledge_update` | [paper](https://arxiv.org/abs/2610.04794)&nbsp;·&nbsp;[code](https://github.com/ansh348/knowing-the-store)&nbsp;·&nbsp;[data](https://github.com/ansh348/knowing-the-store/tree/main/artifact/supplementary/data) | 444&nbsp;Q | `official_script` |
