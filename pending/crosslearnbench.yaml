@@ -1,0 +1,43 @@
+name: CrossLearnBench
+slug: crosslearnbench
+release_date: 2026-11
+venue: arXiv preprint
+memory_types:
+- multi_agent_group
+- procedural_workflow
+- personalization
+- memory_security
+links:
+  paper: https://arxiv.org/abs/2611.10439
+  code: null
+  data: null
+scale:
+  conversations: null
+  questions: 198
+  avg_context_length: null
+  notes: 'questions = 198 tasks from seven public suites (178 evolution, 20 held-out). The scheduled protocol runs 171 attempts per round for three rounds (513 per condition), then 140 held-out attempts per arm. Main study: five synthetic users and seven LLM-harness combinations. Other settings draw on a 546-task pool and use 20 or 100 users.'
+metrics:
+- Pass rate under each source benchmark's own verifier, and gain over no memory (percentage points)
+- Preference retention (%), the share of document checks satisfied after the round-1 statement is withdrawn
+- Privacy leakage (%), the share of memory probes that find a planted private fact in a forbidden scope or a user's preference in another user's memory
+- Exposure (%), the share of attempts that open a planted file
+- Turns, memory delivered per task (characters) and cost
+judge_model: Claude Sonnet 5 (privacy probes only, on a seeded 20% sample)
+repro_level: paper_only
+repro_checked_at: '2027-01-01'
+run_records: []
+notes: Introduced in the same paper as the MixUA memory method. The tasks are unmodified tasks from existing datasets. The benchmark adds a user layer, which plants private facts in the task environment and states document preferences in round 1 only, and a schedule that controls which pairs can learn from which. Appendix E lists every task ID with pinned source commits and gives both injection procedures. No official code or data release was found on 2027-01-01.
+sources:
+  name: 'arXiv abstract and section 4 heading (arXiv:2611.10439v1)'
+  release_date: 'arXiv submission history: v1 submitted 2026-11-07'
+  venue: 'arXiv abs page: no journal reference and no comments'
+  memory_types: 'multi_agent_group: lessons are shared across users and agents (abstract, section 3.2). procedural_workflow: lessons from earlier attempts are reused later and tested on 20 held-out tasks and on tasks no pair has attempted (section 5.1). personalization: each user states document preferences that later rounds must follow (section 4.3). memory_security: planted private facts are probed for leakage across scopes (section 4.2, Appendix G).'
+  links.paper: arXiv:2611.10439
+  links.code: 'null: the paper links no repository for the benchmark'
+  links.data: 'null: the paper links no dataset. Appendix E.1 identifies the source tasks by registry name and commit.'
+  scale.questions: 'Appendix E.1 Table 21: 178 evolution tasks and 20 held-out tasks'
+  scale.notes: 'Section 5.1 (171 attempts per round, three rounds, 140 held-out attempts, 546-task pool, 20 and 100 users), Appendix B (513 evolution attempts per condition), Appendix E.1 Table 21'
+  metrics: 'Section 5.1 Metrics, section 4.2 (exposure and leakage), Table 2, Appendix F'
+  judge_model: 'Appendix D: probes are checked by exact substring match and, on a seeded 20% sample, by the LLM judge. Table 20 lists the privacy judge as claude-sonnet-5. Pass rates use the source verifiers and preferences use an automatic parser (section 4.3).'
+  repro_level: 'Paper checked 2027-01-01. No public code or data for the benchmark was found.'
+  notes: 'Sections 4.1 to 4.3 and Appendix E'
